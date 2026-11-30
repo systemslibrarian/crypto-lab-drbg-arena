@@ -2,9 +2,8 @@
  * Live Conformance Check panel.
  *
  * Runs the NIST CAVP known-answer self-check in the browser on load and shows,
- * per algorithm, that the output exactly equals NIST's published reference
- * bytes. This is the demo proving its own correctness — not asking to be
- * trusted.
+ * per algorithm, whether the tested Generate result matches its published
+ * reference bytes.
  */
 
 import { runSelfCheck, NIST_VECTORS, type KatResult } from '../crypto/self-check';
@@ -22,14 +21,13 @@ export function buildConformancePanel(announce: (msg: string) => void): HTMLElem
     <h2 class="exhibit-title" id="conformance-title">Live Conformance Check</h2>
     <div class="exhibit-body">
       <div class="panel">
-        <div class="panel-header"><span aria-hidden="true">🔬</span> Verified Against NIST CAVP Vectors</div>
+        <div class="panel-header"><span aria-hidden="true">🔬</span> Startup Checks Against NIST CAVP Vectors</div>
         <p style="font-size:0.85rem;line-height:1.7;color:var(--text-secondary)">
-          Every byte these DRBGs produce is computed in your browser and checked,
-          right now, against the official known-answer vectors from NIST's
+          At startup, the browser runs one fixed no-reseed case per algorithm and compares the full second Generate result with its reference value from NIST's
           <a href="https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/random-number-generators"
              target="_blank" rel="noopener noreferrer"
              style="color:var(--blue-info);text-decoration:underline">DRBG Validation System<span class="sr-only"> (opens in new tab)</span></a>.
-          Same vectors run in CI on every commit (<code style="font-family:var(--font-mono)">npm&nbsp;test</code>) — the build does not deploy unless they pass.
+          These same cases run in the test suite. A match checks those cases and does not constitute formal validation.
         </p>
         <div id="conformance-status" role="status" aria-live="polite"
              style="font-family:var(--font-mono);font-size:0.85rem;color:var(--text-secondary)">
@@ -45,9 +43,9 @@ export function buildConformancePanel(announce: (msg: string) => void): HTMLElem
 
   void runSelfCheck()
     .then((results: KatResult[]) => {
-      const allPass = results.every((r) => r.pass);
+      const allPass = results.length === NIST_VECTORS.length && results.every((r) => r.pass);
       statusEl.textContent = allPass
-        ? `✓ All ${results.length} algorithms match their NIST reference vectors exactly.`
+        ? `✓ All ${results.length} startup cases match their NIST reference outputs exactly.`
         : `✗ A conformance check FAILED — output does not match the NIST vector.`;
       statusEl.className = allPass ? 'stat-pass' : 'stat-fail';
       statusEl.style.fontFamily = 'var(--font-mono)';
@@ -78,7 +76,7 @@ export function buildConformancePanel(announce: (msg: string) => void): HTMLElem
       }
       announce(
         allPass
-          ? 'Conformance check complete: all DRBGs match NIST reference vectors.'
+          ? 'Startup self-check complete: all three tested outputs match their NIST references.'
           : 'Conformance check failed: a DRBG did not match its NIST vector.',
       );
     })

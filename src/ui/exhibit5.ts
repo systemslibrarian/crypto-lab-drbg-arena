@@ -305,12 +305,9 @@ function wireExhibit5(section: HTMLElement, announce: (msg: string) => void): vo
       section.querySelector<HTMLElement>('#entropy-note')!.innerHTML =
         `All three landed between <strong style="color:var(--text-primary)">${lo.toFixed(2)}</strong> and ` +
         `<strong style="color:var(--text-primary)">${hi.toFixed(2)}</strong> bits/byte — a spread of ` +
-        `${(hi - lo).toFixed(2)}. That is the point: good generators are <em>indistinguishable</em> here. ` +
-        `The ceiling is 8.00, and none of them reaches it because ${TEST_BYTES} bytes cannot cover 256 byte ` +
-        `values evenly — the expected entropy of a <em>perfect</em> ${TEST_BYTES}-byte sample is about 7.81, ` +
-        `so this shortfall measures the sample, not the generator. A taller bar would ` +
-        `<strong style="color:var(--text-primary)">not</strong> mean "more secure"; a much <em>shorter</em> one ` +
-        `would flag an obviously broken generator.`;
+        `${(hi - lo).toFixed(2)}. A perfectly balanced ${TEST_BYTES}-byte sample has four of each byte and reaches 8.00. ` +
+        `Uniform independent samples usually have uneven counts and average about 7.81. ` +
+        `These are empirical byte-frequency measurements. Similar bars do not establish unpredictability or certify source entropy.`;
 
       // Randomness pixel grids: real HMAC_DRBG bytes vs a deliberately-broken
       // LCG. Both are painted from actual byte streams — nothing is faked.

@@ -105,11 +105,12 @@ describe("Exhibit 5's broken-generator grid", () => {
 });
 
 describe('the entropy shortfall the exhibit explains', () => {
-  it('a perfect 1024-byte sample averages ~7.81 bits/byte, not 8.00', () => {
-    // The panel used to assert "all three bars sit at essentially 8.00
-    // bits/byte" while the labels beside it printed ~7.8. The shortfall is a
-    // property of the sample size — 1024 draws cannot cover 256 values evenly —
-    // which is what the panel now says, so pin the number it says.
+  it('a balanced 1024-byte sample can reach the empirical ceiling', () => {
+    const balanced = Uint8Array.from({ length: 1024 }, (_, index) => index % 256);
+    expect(shannonEntropyTest(balanced).statistic.value).toBe(8);
+  });
+
+  it('uniform independent 1024-byte samples average about 7.81 bits per byte', () => {
     let total = 0;
     const runs = 60;
     for (let i = 0; i < runs; i++) {

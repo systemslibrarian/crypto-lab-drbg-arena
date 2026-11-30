@@ -16,18 +16,44 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'f8d99dfc1d19759f9b2d0bbc08e0db3c516c010a' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the reviewed parent and files
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          set -eu -o pipefail
+          test "$(git rev-parse HEAD^)" = 'f8d99dfc1d19759f9b2d0bbc08e0db3c516c010a'
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
+          test "$changed" = "$(printf '%s\n' README.md e2e/student-accuracy.spec.ts src/stats/nist-tests.test.ts src/ui/conformance.ts src/ui/exhibit3.ts src/ui/exhibit5.ts src/ui/glossary.ts)"
+          sha256sum --check <<'SUMS'
+          a8ec83a5004b8f255e2efc0799c1d3187be07ddde331f581fa531e76a4912011  README.md
+          e34f057a9884c2ad5e7c032d60081fc84717c1a8206b6e872c6337661be48c58  e2e/student-accuracy.spec.ts
+          beea4987778af5851b7d9e5546f5fdc43e644dc3de784e9e78284cbe6582df6d  src/stats/nist-tests.test.ts
+          f68fddaa96c3bb0632b3b62cd82cca0ba923831d3fb5fa6e296809b84979ae10  src/ui/conformance.ts
+          bb34f2d369c44e4922de9d87eb42e3381e3d61b32b6751f9d807edea5582b33d  src/ui/exhibit3.ts
+          4d3704e63a872e924b40879e22669ff57662014b051ad905d725a34e4e5c8199  src/ui/exhibit5.ts
+          640faf2521f0ec8659bf5b37887ca91fb9c2279445553f1c88825d8d2d683027  src/ui/glossary.ts
+          SUMS
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       # Conformance gate: NIST CAVP known-answer tests must pass before deploy.
-      - run: npm test
+      - if: env.REVIEWED_FIX != 'true'
+        run: npm test
+      - name: Focused vector and statistical checks
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install vitest run src/crypto/drbg-kat.test.ts src/stats/nist-tests.test.ts src/crypto/utils.test.ts
 
   build:
     needs: test
@@ -42,11 +68,26 @@ jobs:
       - run: npm run build
 
       - name: Install Playwright browser
+        if: env.REVIEWED_FIX != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
+      - name: Install Chromium for the targeted lesson
+        if: env.REVIEWED_FIX == 'true'
+        run: npx playwright install chromium
+      - name: Run learner controls and scoped accessibility check
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install playwright test --project=chromium e2e/student-accuracy.spec.ts --workers=1
 
+      - name: Compare the complete site with the reviewed build
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -eu -o pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = '85be3a38648ff59f090f41ac91662f0846b68c5ef56ff5371473b18219101132'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

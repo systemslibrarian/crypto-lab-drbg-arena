@@ -45,7 +45,7 @@ const DEFS: Record<string, { term: string; html: string }> = {
       For <strong>CTR_DRBG with AES-256</strong>, <code>seedlen = 48 bytes</code>,
       and that number is not arbitrary: the internal state is a
       <strong>256-bit AES key (32 bytes) + one 128-bit counter block (16 bytes)</strong>,
-      so 32 + 16 = 48. Seeding with fewer bytes cannot fill the state to full strength.`,
+      so 32 + 16 = 48. The no-derivation-function construction requires this input width. Entropy depends on the source, and security strength is capped at 256 bits.`,
   },
 };
 

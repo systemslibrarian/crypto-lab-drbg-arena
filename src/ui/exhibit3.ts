@@ -156,7 +156,7 @@ function wireExhibit3(section: HTMLElement, announce: (msg: string) => void): vo
     if (val.length > 0 && /^[0-9a-fA-F]+$/.test(val)) {
       const raw = fromHex(val);
       // Pad or trim to seedlen. The padding used to be silent, so typing "ff"
-      // produced a full-looking instantiation carrying 8 bits of entropy.
+      // produced a full-looking instantiation from one supplied byte.
       lastSuppliedBytes = Math.min(raw.length, SEEDLEN);
       const ent = new Uint8Array(SEEDLEN);
       ent.set(raw.slice(0, SEEDLEN));
@@ -172,7 +172,7 @@ function wireExhibit3(section: HTMLElement, announce: (msg: string) => void): vo
     if (supplied >= SEEDLEN) {
       seedNote.style.color = 'var(--text-muted)';
       seedNote.textContent =
-        `Seed: ${SEEDLEN} bytes (${SEEDLEN * 8} bits), the full AES-256 seedlen. Nothing was padded.`;
+        `Seed: ${SEEDLEN} bytes (${SEEDLEN * 8} bits), the full AES-256 seedlen. Nothing was padded. Input width alone does not measure entropy. AES-256 caps the construction’s strength at 256 bits.`;
       return;
     }
     const padded = SEEDLEN - supplied;
@@ -180,9 +180,9 @@ function wireExhibit3(section: HTMLElement, announce: (msg: string) => void): vo
     seedNote.innerHTML =
       `<strong>Under-seeded:</strong> you supplied <strong>${supplied} byte${supplied === 1 ? '' : 's'}</strong> ` +
       `(${supplied * 8} bits). CTR_DRBG needs ${SEEDLEN} bytes, so the remaining ${padded} were zero-filled. ` +
-      `The output below looks like ${SEEDLEN * 8}-bit-strength material and carries at most ` +
-      `<strong>${supplied * 8} bits</strong> of entropy — an attacker searches 2<sup>${supplied * 8}</sup>, not ` +
-      `2<sup>${SEEDLEN * 8}</sup>. SP 800-90A forbids this; the instantiate call would reject it.`;
+      `Length gives an entropy upper bound of <strong>${supplied * 8} bits</strong>, but the actual entropy is unknown. ` +
+      `Zero padding adds no entropy. The ${SEEDLEN * 8}-bit seed width is distinct from the construction’s ` +
+      `256-bit maximum security strength. This demo padding is outside the standard no-derivation-function instantiation.`;
   }
 
   async function doGenerate(reuse: boolean): Promise<void> {
