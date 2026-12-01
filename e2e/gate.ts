@@ -878,7 +878,13 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   // The conformance check runs itself on mount; this is the one result already
   // on screen, and it is the only place `stat-pass` appears before any click.
-  await expect(page.locator('#conformance-status')).toHaveText(/^✓ All 3 algorithms match/);
+  // f17c618 reworded this from "All 3 algorithms match" to "All 3 startup
+  // cases match their NIST reference outputs exactly", which is the narrower
+  // and true claim: three startup cases were checked, not three algorithms in
+  // full. Assert the correction, including what it is scoped to.
+  await expect(page.locator('#conformance-status')).toHaveText(
+    /^✓ All 3 startup cases match their NIST reference outputs exactly\.$/,
+  );
   await expect(page.locator('#conformance-rows > div')).toHaveCount(3);
   await scanAt('CAVP conformance check complete');
 
