@@ -1,0 +1,15 @@
+{
+  "name": "authoritative HMAC_DRBG prediction win check inverted",
+  "sourceFile": "src/challenge/state-prediction.ts",
+  "owningTest": "requires exact bytes and judges only the authoritative target",
+  "baselineHash": "ebfd99edf567e0f589e3873603f0d1553bbf5be6470a943ca28dd78969f543af",
+  "mutantHash": "7a3304d670294eaa2d2d3db738217ad972e69a4a0a0dfb23beb631eb81401971",
+  "sourceDiffNonEmpty": true,
+  "artifactHashMoved": true,
+  "owningTestFailed": true,
+  "failureExcerpt": [
+    " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > requires exact bytes and judges only the authoritative target",
+    "AssertionError: expected false to be true // Object.is equality"
+  ],
+  "restoredGreen": true
+}

@@ -89,7 +89,7 @@ npm run test:python # native Challenge oracle, fixtures, solution, and controls
 npm run test:a11y   # axe WCAG A/AA gate + Playwright behaviour gates on the exhibits
 ```
 
-Current release gate: 70 Vitest checks, 6 native Python checks, and 30 production-build Playwright checks.
+Current release gate: 70 Vitest checks, 6 native Python checks, 30 production-build Playwright checks, and the one required Tier B win-check mutation caught with exact artifact restoration.
 
 The CAVP vectors gate the cryptography. A second class of gate covers what the *page* says
 about it, because every defect found in the last review was a claim the primitives underneath
