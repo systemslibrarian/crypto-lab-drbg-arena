@@ -12,6 +12,10 @@ dist-ssr
 out
 *.local
 
+# Python kit caches
+__pycache__/
+*.py[cod]
+
 # Playwright a11y gate artifacts
 /test-results/
 /playwright-report/

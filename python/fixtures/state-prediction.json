@@ -1,0 +1,39 @@
+{
+  "algorithm": "HMAC_DRBG SHA-256",
+  "requestedBytes": 32,
+  "scenarios": [
+    {
+      "entropy": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "additionalInput": "303336393c3f4245484b4e5154575a5d60",
+      "reseedEntropy": "80858a8f94999ea3a8adb2b7bcc1c6cbd0d5dadfe4e9eef3f8fd02070c11161b20252a2f34393e43484d52575c61666b",
+      "stolenK": "2d53c081882b827934c60065afe71416a4f1e55e3d0df01e33d8622e957b0b17",
+      "stolenV": "5c01af195af4e62fe93d3327f63014f5c84fa73fa760d8bad73573e61f4018ab",
+      "reseedCounter": 3,
+      "nextOutput": "c6a26850aa420060a7aa8c6a61429a7f0a171459bb5666de8549ae96e852a4d5",
+      "reseededOutput": "3c9359b2bf87450bbc1514cb1d8b87b68c91145b17fc603a1fbe8dd9d9c25e94"
+    },
+    {
+      "entropy": "35363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061626364",
+      "nonce": "b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+      "additionalInput": "4d505356595c5f6265686b6e7174777a7d",
+      "reseedEntropy": "9fa4a9aeb3b8bdc2c7ccd1d6dbe0e5eaeff4f9fe03080d12171c21262b30353a3f44494e53585d62676c71767b80858a",
+      "stolenK": "29d4672ee26d959b9606c7a22bc19dfe89c5c467ce0ddbfb31c38dcee1134244",
+      "stolenV": "632bab9409a2b30c90e756e8b5fdb57c0e97f95719b1b4a109f63102b4b2a028",
+      "reseedCounter": 3,
+      "nextOutput": "aaf63b6da35a39176947f843a85146296709660c5c5128450facba3b7b715e8e",
+      "reseededOutput": "538c03ebd303dd3d4a8a67e3814a4b4f18ba898818e02abac26488681923c663"
+    },
+    {
+      "entropy": "6a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90919293949596979899",
+      "nonce": "c2c3c4c5c6c7c8c9cacbcccdcecfd0d1",
+      "additionalInput": "6a6d707376797c7f8285888b8e9194979a",
+      "reseedEntropy": "bec3c8cdd2d7dce1e6ebf0f5faff04090e13181d22272c31363b40454a4f54595e63686d72777c81868b90959a9fa4a9",
+      "stolenK": "542a3a52f3fdfd05c9eaadea2a0d8aef1b3f9d551278e48fe9da87fcb28390d3",
+      "stolenV": "500876abf9cd9bd00a019e4dfe06d10776cfa9bd90bd4b139d17f85e52b2015a",
+      "reseedCounter": 3,
+      "nextOutput": "77ba6b2c6eef3f7b617b7b12fc6bb8805048bb8fb589cee4c0faba385abc02bc",
+      "reseededOutput": "7673bbc6de47c73124dc7e082fea32437b6301f7fcde82a8a0e169e09fdac9bf"
+    }
+  ]
+}

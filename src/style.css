@@ -29,6 +29,22 @@
   --blue-info: #4488ff;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
   --font-sans: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+  /* Shared Challenge/reading token bridge. */
+  --bg: var(--bg-primary);
+  --bg-raised: var(--bg-secondary);
+  --surface: var(--bg-panel);
+  --surface-2: var(--bg-panel-hover);
+  --surface-3: #20202c;
+  --border: var(--border-color);
+  --border-strong: var(--border-control);
+  --text: var(--text-primary);
+  --text-dim: var(--text-secondary);
+  --accent: var(--green-clean);
+  --accent-hover: #69ff8c;
+  --accent-ink: #071108;
+  --warning: #ffd166;
+  --alarm: #ff7369;
+  --ok: #59e391;
 }
 
 /* ─── Light theme ─────────────────────────────────────────────── */
@@ -74,6 +90,40 @@
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--text-secondary);}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--text-primary);}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+
+.challenge-callout {
+  margin: -0.35rem 0 2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-panel);
+}
+.challenge-callout a {
+  display: block;
+  padding: .75rem 1rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.challenge-callout a:hover { color: var(--accent); }
+.challenge-callout a:focus-visible { outline: 3px solid var(--warning); outline-offset: 3px; }
+#challenge { padding: 1rem; border: 1px solid var(--border-color); border-radius: 6px; }
+#challenge.student-workspace { --student-text-muted: #9696b0; }
+.challenge-loading { color: var(--text-secondary); }
+.reading-section {
+  max-width: 960px;
+  margin: 0 auto 2rem;
+  padding: 1.25rem 1.5rem;
+  border-block: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+.reading-section h2 { margin: 0 0 .65rem; color: var(--accent); font: 700 1rem var(--font-mono); }
+.reading-section > p, .reading-why { color: var(--text-secondary); line-height: 1.65; }
+.reading-list { display: grid; gap: 1rem; padding-left: 1.4rem; }
+.reading-list li { line-height: 1.65; }
+.reading-list a { color: var(--blue-info); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.reading-refs { display: block; color: var(--accent); font-family: var(--font-mono); font-weight: 700; }
+.reading-why { margin: .3rem 0 0; font-size: .82rem; }
 
 /* ─── Theme toggle ────────────────────────────────────────────── */
 .theme-toggle {

@@ -216,7 +216,7 @@ export function shannonEntropyTest(bytes: Uint8Array): StatTestResult {
     // Not a hypothesis test: there is no p-value to report here.
     pValue: null,
     statistic: { value: Math.round(entropy * 10000) / 10000, unit: 'bits/byte' },
-    description: `Entropy: ${entropy.toFixed(4)} bits/byte (max 8.0). ${passed ? 'Good randomness quality.' : 'Low entropy — poor randomness.'}`,
+    description: `Entropy: ${entropy.toFixed(4)} bits/byte (max 8.0). ${passed ? 'Byte-frequency estimate is above this demo’s teaching threshold.' : 'Byte-frequency estimate is below this demo’s teaching threshold.'}`,
   };
 }
 

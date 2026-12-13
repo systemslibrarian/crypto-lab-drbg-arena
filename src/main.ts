@@ -4,6 +4,7 @@
  */
 
 import './style.css';
+import { readingSectionMarkup } from './reading';
 import { buildConstructionContext } from './ui/construction-context';
 import { buildEntropyRouting } from './ui/entropy-routing';
 import { buildExhibit1 } from './ui/exhibit1';
@@ -58,6 +59,11 @@ function initUI(): void {
   `;
   main.appendChild(hero);
 
+  const challengeCallout = document.createElement('p');
+  challengeCallout.className = 'challenge-callout';
+  challengeCallout.innerHTML = '<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>';
+  main.appendChild(challengeCallout);
+
   // Intro
   const intro = document.createElement('div');
   intro.style.cssText = 'margin-bottom:2rem';
@@ -66,7 +72,7 @@ function initUI(): void {
       <strong style="color:var(--green-clean)">Corrupted Oracle</strong> shows what happens when a DRBG is deliberately
       backdoored (Dual_EC_DRBG). <strong>This demo shows the three NIST SP 800-90A approved DRBGs
       that should be used instead</strong> — how they work, how to seed them correctly, and how to
-      evaluate output quality.
+      inspect limited output diagnostics without mistaking them for an entropy or security certificate.
     </p>
     <p style="font-size:0.85rem;line-height:1.7;color:var(--text-secondary)">
       Together the two demos tell the complete DRBG story: here is the failure case, here is the right way.
@@ -86,7 +92,52 @@ function initUI(): void {
   main.appendChild(buildConstructionContext());
   main.appendChild(buildEntropyRouting());
 
+  const challenge = document.createElement('section');
+  challenge.id = 'challenge';
+  challenge.className = 'exhibit';
+  challenge.setAttribute('aria-label', 'Challenge');
+  challenge.innerHTML = '<p class="challenge-loading">Open this section to load the Python Challenge.</p>';
+  main.appendChild(challenge);
+
   app.appendChild(main);
+
+  const reading = document.createElement('section');
+  reading.id = 'lecture-reading';
+  reading.className = 'reading-section';
+  reading.setAttribute('aria-labelledby', 'lecture-reading-title');
+  reading.innerHTML = readingSectionMarkup();
+  app.appendChild(reading);
+
+  let challengeMount: Promise<void> | undefined;
+  const mountChallenge = (): Promise<void> => {
+    if (challengeMount) return challengeMount;
+    challengeMount = import('./student-challenge').then(({ mountDrbgArenaChallenge }) => {
+      challenge.replaceChildren();
+      mountDrbgArenaChallenge(challenge);
+    });
+    return challengeMount;
+  };
+  const routeChallenge = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', '#challenge');
+    }
+    if (location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+      void mountChallenge().then(() => challenge.scrollIntoView({ block: 'start' }));
+    }
+  };
+  challengeCallout.querySelector('a')!.addEventListener('click', () => void mountChallenge());
+  window.addEventListener('hashchange', routeChallenge);
+  routeChallenge();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        void mountChallenge();
+      }
+    });
+    observer.observe(challenge);
+  }
+  document.documentElement.dataset.appReady = 'true';
 }
 
 initUI();

@@ -1,5 +1,5 @@
 /**
- * Exhibit 4 — Hash_DRBG (simplest approved construction)
+ * Exhibit 4 — Hash_DRBG (hash-based approved construction)
  * Interactive with three-way comparison table.
  */
 
@@ -15,7 +15,7 @@ export function buildExhibit4(announce: (msg: string) => void): HTMLElement {
     <h2 class="exhibit-title" id="exhibit4-title">Exhibit 4 — Hash_DRBG</h2>
     <div class="exhibit-body">
       <div class="panel">
-        <div class="panel-header"><span aria-hidden="true">🧮</span> Simplest Approved Construction</div>
+        <div class="panel-header"><span aria-hidden="true">🧮</span> Hash-Based Approved Construction</div>
         <p style="font-size:0.85rem;line-height:1.7;color:var(--text-secondary)">
           Based on <strong style="color:var(--text-primary)">SHA-256</strong> or
           <strong style="color:var(--text-primary)">SHA-512</strong>. Internal state:
@@ -77,7 +77,7 @@ export function buildExhibit4(announce: (msg: string) => void): HTMLElement {
               <tr><td>State components</td><td>V, C</td><td>V, K</td><td>V, Key</td></tr>
               <tr><td>Cost per block (Table C-1)</td><td>2 hash calls</td><td>4 hash calls</td><td>1 AES encrypt</td></tr>
               <tr><td>FIPS 140-2/3</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td>Use when</td><td>Simplicity needed</td><td>General use</td><td>AES-NI hardware</td></tr>
+              <tr><td>Mechanism fit</td><td>Hash-based state transition fits the design</td><td>HMAC is the chosen primitive</td><td>AES is the chosen primitive</td></tr>
               <tr><td>Avoid when</td><td>The security argument must rest on a standard assumption</td><td>Only AES available</td><td>No AES-NI</td></tr>
             </tbody>
           </table>
@@ -85,9 +85,9 @@ export function buildExhibit4(announce: (msg: string) => void): HTMLElement {
       </div>
 
       <div class="callout" role="note">
-        <strong>Why this matters:</strong> Hash_DRBG is the easiest NIST DRBG to implement
-        correctly from scratch, with no key schedule or HMAC overhead, which makes it a good
-        place to read DRBG internals.
+        <strong>Why this matters:</strong> Hash_DRBG exposes a hash-based state transition with
+        no AES key schedule or HMAC construction, which makes it a useful place to read DRBG
+        internals. That is a property of this lesson, not a universal deployment ranking.
         <p style="margin:0.6rem 0 0">This table used to say to avoid Hash_DRBG when
         &ldquo;performance needed&rdquo; and to rate it and HMAC_DRBG both &ldquo;Medium&rdquo;.
         <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf"

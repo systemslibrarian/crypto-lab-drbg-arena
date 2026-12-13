@@ -98,7 +98,8 @@ export function buildExhibit5(announce: (msg: string) => void): HTMLElement {
         <p style="font-size:0.78rem;line-height:1.6;color:var(--text-muted);margin:0">
           These are teaching-grade approximations (e.g. the p-values use closed-form
           estimates). The full SP 800-22 battery has 15 tests and needs far more data —
-          the point here is the lesson below, not a production randomness audit.
+          the point here is the lesson below, not a production randomness audit. Their
+          outcomes are correlated, so multiple passes are not independent security evidence.
         </p>
         <div class="controls-row" style="margin-top:0.75rem">
           <button class="btn btn-primary" id="stat-run-all" aria-label="Test All Three DRBGs: run all statistical tests on all three">Test All Three DRBGs</button>
@@ -204,6 +205,8 @@ export function buildExhibit5(announce: (msg: string) => void): HTMLElement {
         <strong>Why this matters:</strong> Statistical tests inspect output patterns, not seed freshness or secrecy.
         Replaying a fixed public seed can reproduce the same plausible-looking stream and scores.
         Passing these tests establishes neither unpredictability nor absence of a backdoor.
+        They are post-output diagnostics, not the raw-source health tests and entropy assessment
+        defined by SP 800-90B.
         <a href="https://csrc.nist.gov/pubs/sp/800/22/r1/upd1/final">NIST SP 800-22 Rev. 1a (2010)</a>
         explicitly states that statistical testing cannot replace cryptanalysis.
       </div>

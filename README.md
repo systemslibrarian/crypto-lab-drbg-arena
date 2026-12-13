@@ -2,7 +2,7 @@
 
 ## What It Is
 
-DRBG Arena demonstrates the three NIST SP 800-90A approved Deterministic Random Bit Generators: HMAC_DRBG, CTR_DRBG, and Hash_DRBG. Each construction takes entropy from a true random source and produces a cryptographically secure pseudorandom output stream. This demo is the correct-case companion to [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/), which shows what happens when a DRBG is intentionally backdoored (Dual_EC_DRBG). The security model is symmetric: all output is deterministically derived from the seed and computationally indistinguishable from true randomness. SP 800-90A Rev. 1 §8.8 states that "[a]ll DRBG mechanisms in this Recommendation have been designed to provide backtracking resistance". Prediction resistance is conditional. The same section states it "can be provided only by ensuring that a DRBG is effectively reseeded with fresh entropy between producing output for consecutive DRBG requests." So a state compromise does not let an attacker recover earlier output, while later output stays exposed until such a reseed happens. Woodage and Shumow (ePrint 2018/349, §7.1) show that HMAC_DRBG called without additional input does not meet the formal forward-security definition. A stolen post-request state confirms a guess for the request’s final full output block without recovering it. Supplying additional input removes this check. Exhibit 6 measures both modes.
+DRBG Arena demonstrates the three NIST SP 800-90A approved Deterministic Random Bit Generators: HMAC_DRBG, CTR_DRBG, and Hash_DRBG. Each construction takes entropy from a true random source and produces a cryptographically secure pseudorandom output stream. This demo is the correct-case companion to [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/), which shows what happens when a DRBG is intentionally backdoored (Dual_EC_DRBG). The security model is symmetric: all output is deterministically derived from the seed and computationally indistinguishable from true randomness. SP 800-90A Rev. 1 §8.8 states that "[a]ll DRBG mechanisms in this Recommendation have been designed to provide backtracking resistance". Prediction resistance is conditional. The same section states it "can be provided only by ensuring that a DRBG is effectively reseeded with fresh entropy between producing output for consecutive DRBG requests." So a state compromise does not let an attacker recover earlier output, while later output stays exposed until such a reseed happens. Woodage and Shumow (ePrint 2018/349, §7.1) show that HMAC_DRBG called without additional input does not meet the formal forward-security definition. A stolen post-request state confirms a guess for the request’s final full output block without recovering it. Supplying additional input removes this check. Exhibit 6 measures both modes. The Python Challenge lets students reproduce the next HMAC_DRBG output from copied state, then run the same program against a hidden fresh-entropy reseed.
 
 **Standards reviewed 15 November 2026:** the paragraph above was checked against [NIST SP 800-90A Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf), §8.8 "Prediction Resistance and Backtracking Resistance".
 
@@ -12,7 +12,7 @@ DRBG Arena demonstrates the three NIST SP 800-90A approved Deterministic Random 
 
 - HMAC_DRBG — general-purpose secure random generation in most applications.
 - CTR_DRBG — where AES is the approved primitive available, for example on hardware with AES-NI. All three SP 800-90A DRBGs (Hash_DRBG, HMAC_DRBG, CTR_DRBG) are FIPS-approved; none is required over the others.
-- Hash_DRBG — constrained environments needing the simplest correct implementation.
+- Hash_DRBG — when its hash-based state transition and security argument fit the design; the standard does not rank it as the universal constrained choice.
 - Never use `Math.random()` for cryptographic key or nonce generation.
 - Never use Dual_EC_DRBG under any circumstances (see Corrupted Oracle).
 - Do not seed any DRBG with low-entropy sources (timestamps, PIDs, counters).
@@ -22,15 +22,17 @@ DRBG Arena demonstrates the three NIST SP 800-90A approved Deterministic Random 
 
 **[systemslibrarian.github.io/crypto-lab-drbg-arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)**
 
-Six exhibits plus a live conformance check:
+Six exhibits, a live conformance check, and a Python Challenge:
 
 1. **DRBG fundamentals and security properties** — what a DRBG is, the three constructions, backtracking vs prediction resistance, and the seed → state → output → reseed data flow.
 2. **HMAC_DRBG** — an animated *state-update* visualizer that shows the old V flowing through the one-way `HMAC(K, V)` box to fork out both the output stream and a fresh (K, V), illustrating the one-way state update; a **determinism panel** that stacks and diff-highlights "Same Seed Again" (identical stream) against a one-click "Flip 1 Seed Digit" avalanche (the entire stream changes), with the reference row always naming what it is a baseline of; all three seed inputs — entropy, nonce, personalization — shown, because the output is a function of all of them and a hidden one makes "same seed, same stream" untestable from what is on screen; plus inline glossary terms for seed, entropy, nonce, and personalization string.
 3. **CTR_DRBG** — AES-256 construction with a same-entropy side-by-side against HMAC_DRBG, an inline `seedlen` glossary explaining why the AES-256 seed width is 48 bytes (256-bit key + 128-bit block), distinct from the 256-bit maximum strength and from the unknown entropy in typed input, a **timed comparison** that runs 40 instantiate+generate rounds of each on your press and prints which one was faster here — with an explicit note that per-call browser overhead is not the same measurement as native AES-NI throughput — and an **under-seeding disclosure**: type two hex digits and the panel states that the instantiation carries 8 bits of entropy rather than 384, instead of zero-padding it silently.
 4. **Hash_DRBG** — full three-way comparison table.
-5. **Statistical output quality** — simplified NIST SP 800-22 tests run live on all three implementations, a Shannon-entropy chart whose caption quotes the run's own measured range and explains why independently uniform 1,024-byte samples usually fall short of 8.00 bits/byte even though a perfectly balanced sample reaches it, and a **randomness pixel grid** contrasting real DRBG output against the *low* byte of an LCG, whose period is exactly the grid width so every row comes out identical. Under each grid: the measured row-to-row correlation and how many of the four tests that exact stream passed. Then a Dual_EC_DRBG comparison — with an on-screen disclosure that the row uses OS randomness as a stand-in — showing that clean-looking output proves nothing about a hidden trapdoor. Every verdict on the page is the tally of what the run returned; nothing is announced in advance.
+5. **Statistical output diagnostics** — simplified NIST SP 800-22 tests run live on all three implementations, a Shannon-entropy chart whose caption quotes the run's own measured range and explains why independently uniform 1,024-byte samples usually fall short of 8.00 bits/byte even though a perfectly balanced sample reaches it, and a **randomness pixel grid** contrasting real DRBG output against the *low* byte of an LCG, whose period is exactly the grid width so every row comes out identical. Under each grid: the measured row-to-row correlation and how many of the four tests that exact stream passed. The tests are correlated post-output diagnostics, not independent evidence or SP 800-90B raw-source health tests. Then a Dual_EC_DRBG comparison — with an on-screen disclosure that the row uses OS randomness as a stand-in — shows that clean-looking output proves nothing about a hidden trapdoor. Every verdict on the page is the tally of what the run returned; nothing is announced in advance.
 
 6. **Steal the state** — seed HMAC_DRBG and CTR-no-update from the same entropy and steal both states just after round 2. CTR-no-update rewinds to recover both earlier rounds. The HMAC_DRBG recovery attempts match only at the chance rate. A separate check scores whether the stolen HMAC_DRBG state confirms a guess for round 2’s final block, with and without additional input. The final two rows test prediction before and after reseeding with fresh entropy. Each verdict comes from comparing bytes.
+
+7. **Challenge** — write `def predict(scenario) -> bytes:` in Python. The browser checks the exact next 32-byte HMAC_DRBG output first with continuous stolen state and then after a hidden fresh-entropy reseed. The downloadable `python/` kit mirrors both conditions with standard-library `hmac` and `hashlib` and shares independent fixtures with the browser tests.
 
 ## What Can Go Wrong
 
@@ -39,6 +41,7 @@ Six exhibits plus a live conformance check:
 - **State compromise and backtracking.** If the internal state leaks, an implementation without proper backtracking resistance can let an attacker reconstruct previously generated values.
 - **Choosing a non-CSPRNG.** Using `Math.random()` or other statistical (non-cryptographic) generators for keys, nonces, or IVs defeats the entire scheme.
 - **Trusting statistical tests for security.** A fixed or public seed can produce statistically plausible output. Repeating it reproduces the stream and its test scores; these tests do not establish seed freshness, secrecy, unpredictability, or absence of a backdoor. [NIST SP 800-22 Rev. 1a (2010)](https://csrc.nist.gov/pubs/sp/800/22/r1/upd1/final) explicitly says statistical testing cannot replace cryptanalysis. Exhibit 5’s Dual_EC row remains an OS-randomness stand-in, not an implementation of Dual_EC.
+- **Ignoring batching and side channels.** The state-theft exhibit and Challenge use separate 32-byte requests. Large-request batching and implementation leakage can create other state-exposure boundaries and need separate review.
 
 ## Real-World Usage
 
@@ -55,6 +58,10 @@ git clone https://github.com/systemslibrarian/crypto-lab-drbg-arena
 cd crypto-lab-drbg-arena
 npm install
 npm run dev
+npm test
+npm run test:python
+npm run build
+npm run test:a11y
 ```
 
 ## Related Demos
@@ -78,8 +85,11 @@ The same vectors run three ways: in CI on every commit (`npm test`), as a **live
 
 ```bash
 npm test        # NIST CAVP known-answer tests + property tests + exhibit-claim tests
+npm run test:python # native Challenge oracle, fixtures, solution, and controls
 npm run test:a11y   # axe WCAG A/AA gate + Playwright behaviour gates on the exhibits
 ```
+
+Current release gate: 70 Vitest checks, 6 native Python checks, and 30 production-build Playwright checks.
 
 The CAVP vectors gate the cryptography. A second class of gate covers what the *page* says
 about it, because every defect found in the last review was a claim the primitives underneath
@@ -96,6 +106,16 @@ HMAC_DRBG must surrender no more than 3, because a blind experiment would pass t
 assertion while failing the first. `src/crypto/compromise.test.ts` additionally pins the
 verdict function to the match counts alone and pins `summarize` to refuse a pass when the
 control also looks safe (an inconclusive run). The confirmation check is tested in both input modes.
+
+The Challenge fixture independently pins Instantiate, two Generate calls, an additional-input Generate, and a fresh-entropy Reseed in both JavaScript and Python. The Python kit has six tests; browser coverage includes the standard panel identity, lifecycle, repeated fresh runs, fail-closed runtime errors, timeout recovery, sharing, reading visibility, and the exact continuous/reseeded outcome separation.
+
+## Primary Sources
+
+- **Exhibit 6: state compromise, Challenge: continuous state.** Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. [Official source (no DOI)](https://eprint.iacr.org/2018/349) — Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge: continuous state: The state-compromise analysis motivates measuring prediction from exposed state without generalizing beyond this request model. (Catalog CL957; Crossref checked 2026-12-13.)
+- **Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge: continuous state, Challenge: fresh-entropy reseed.** Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015. [doi:10.6028/NIST.SP.800-90Ar1](https://doi.org/10.6028/NIST.SP.800-90Ar1) — Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge: continuous state: The HMAC_DRBG Generate pseudocode is the exact transition students reproduce from the stolen K and V. Challenge: fresh-entropy reseed: The Reseed and Generate algorithms explain why hidden fresh entropy invalidates a prediction made from the earlier state. (Catalog CL11482; Crossref checked 2026-12-13.)
+- **Exhibit 5: output diagnostics.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B) — Exhibit 5: output diagnostics: Sections three and four separate raw entropy-source assessment and health testing from diagnostics on generated output. (Catalog CL11467; Crossref checked 2026-12-13.)
+- **Exhibit 5: output diagnostics.** Carmina GEORGESCU, Alina PETRESCU-NITA, Emil SIMION and Antonela TOMA, “NIST RANDOMNESS TESTS (IN)DEPENDENCE,” IACR Cryptology ePrint Archive, Report 2017/336, 2017, 6 pp. [Official source (no DOI)](https://eprint.iacr.org/2017/336) — Exhibit 5: output diagnostics: The analysis measures dependence among NIST output tests and explains why multiple passes are not independent security evidence. (Catalog CL1003; Crossref checked 2026-12-13.)
+- **Exhibit 5: output diagnostics.** C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — Exhibit 5: output diagnostics: The communication model defines entropy for a distribution; a finite byte-frequency estimate is not a source certificate. (Catalog CL18624; Crossref checked 2026-12-13.)
 
 ---
 

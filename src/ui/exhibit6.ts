@@ -107,7 +107,9 @@ export function buildExhibit6(announce: (msg: string) => void): HTMLElement {
       <div class="callout" role="note">
         <strong>Why this matters</strong>
         Recovery, confirmation, and prediction measure different effects of a state compromise.
-        The final row measures how a reseed with fresh entropy changes the next output.
+        The final row measures how a reseed with fresh entropy changes the next output. This
+        exhibit uses separate 32-byte requests; it does not model large-request batching or
+        implementation side channels, which can create different state-exposure boundaries.
       </div>
     </div>
   `;
