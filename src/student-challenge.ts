@@ -71,7 +71,7 @@ export function mountDrbgArenaChallenge(panel: HTMLElement): void {
   mountStudentWorkspace(panel, {
     exercises,
     kind: 'Predict',
-    level: 'Intermediate',
+    level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Write Python that predicts HMAC_DRBG output from stolen state, then measure what a fresh reseed changes.',
