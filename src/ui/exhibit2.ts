@@ -40,6 +40,7 @@ function countDiff(a: string, b: string): number {
 export function buildExhibit2(announce: (msg: string) => void): HTMLElement {
   const section = document.createElement('section');
   section.className = 'exhibit';
+  section.id = 'exhibit-2';
   section.setAttribute('aria-labelledby', 'exhibit2-title');
 
   section.innerHTML = `

@@ -1,0 +1,52 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 13 December 2026 check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.6028/NIST.SP.800-90Ar1",
+      "title": "Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+      "authors": [
+        "Elaine B. Barker",
+        "John M. Kelsey"
+      ],
+      "year": 2015,
+      "venue": "NIST Special Publication 800-90A Revision 1",
+      "catalogId": "CL11482",
+      "citation": "Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-90B",
+      "title": "Recommendation for the Entropy Sources Used for Random Bit Generation",
+      "authors": [
+        "Meltem Sönmez Turan",
+        "Elaine Barker",
+        "John Kelsey",
+        "Kerry A. McKay",
+        "Mary L. Baish",
+        "Mike Boyle"
+      ],
+      "year": 2018,
+      "venue": "NIST Special Publication 800-90B",
+      "catalogId": "CL11467",
+      "citation": "Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "title": "A Mathematical Theory of Communication",
+      "authors": [
+        "C. E. Shannon"
+      ],
+      "year": 1948,
+      "venue": "Bell System Technical Journal, 27(3)",
+      "pages": "379-423",
+      "catalogId": "CL18624",
+      "citation": "C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

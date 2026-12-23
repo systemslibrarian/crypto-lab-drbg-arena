@@ -140,18 +140,42 @@
          violations-only gate could never report it. The page is named by its
          <title> and structured by the <main id="main-content"> that main.ts
          mounts inside this div. -->
-    <div id="app"></div>
+    <!-- One content column: the lab (<main>, drawn into #app), then Further reading, Related demos and the verse. -->
+    <div class="page-column">
+      <div id="app"></div>
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Exhibit 6: state compromise, Challenge exercise 1: stolen state.</strong> Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. <a href="https://eprint.iacr.org/2018/349" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge exercise 1: stolen state: The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request.</li>
+      <li><strong>Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft.</strong> Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015. <a href="https://doi.org/10.6028/NIST.SP.800-90Ar1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90Ar1</a>. Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge exercise 1: stolen state: Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V. Challenge exercise 2: reseed after the theft: Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails.</li>
+      <li><strong>Exhibit 5: output diagnostics.</strong> Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018. <a href="https://doi.org/10.6028/NIST.SP.800-90B" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90B</a>. Exhibit 5: output diagnostics: Sections three and four separate raw entropy-source assessment and health testing from diagnostics on generated output.</li>
+      <li><strong>Exhibit 5: output diagnostics.</strong> Carmina GEORGESCU, Alina PETRESCU-NITA, Emil SIMION and Antonela TOMA, “NIST RANDOMNESS TESTS (IN)DEPENDENCE,” IACR Cryptology ePrint Archive, Report 2017/336, 2017, 6 pp. <a href="https://eprint.iacr.org/2017/336" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 5: output diagnostics: The analysis measures dependence among NIST output tests and explains why multiple passes are not independent security evidence.</li>
+      <li><strong>Exhibit 5: output diagnostics.</strong> C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1948.tb01338.x</a>. Exhibit 5: output diagnostics: The communication model defines entropy for a distribution; a finite byte-frequency estimate is not a source certificate.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/">VRF Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-phantom-vault/">Phantom Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/">KDF Arena</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
     <div id="sr-announcer" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
-    <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--text-muted); margin-top: 2rem;">
-      <div style="margin-bottom: 0.75rem;">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/" target="_blank" rel="noopener">crypto-lab-corrupted-oracle</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/" target="_blank" rel="noopener">crypto-lab-vrf-gate</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-phantom-vault/" target="_blank" rel="noopener">crypto-lab-phantom-vault</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/" target="_blank" rel="noopener">crypto-lab-kdf-arena</a>
-      </div>
-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
-    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

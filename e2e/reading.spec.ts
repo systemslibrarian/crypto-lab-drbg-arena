@@ -10,7 +10,7 @@ const LINKS = [
 
 test('Further reading is visible outside main with pinned matching links', async ({ page }) => {
   await page.goto('.');
-  const section = page.locator('#lecture-reading');
+  const section = page.locator('#further-reading');
   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
   expect(await section.evaluate((node) => node.closest('main') === null)).toBe(true);
   const links = section.locator('a');
@@ -19,15 +19,15 @@ test('Further reading is visible outside main with pinned matching links', async
     await expect(links.nth(index)).toHaveText(LINKS[index]![0]);
     await expect(links.nth(index)).toHaveAttribute('href', LINKS[index]![1]);
   }
-  await expect(section.locator('[data-paper-id]')).toHaveCount(LINKS.length);
+  await expect(section.locator('li')).toHaveCount(LINKS.length);
 });
 
 test('Further reading remains visible when a Challenge deep link is active', async ({ page }) => {
   await page.goto('./#challenge');
   await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
-  await expect(page.locator('#lecture-reading')).toBeVisible();
-  await expect(page.locator('#lecture-reading .reading-list')).toHaveAttribute(
-    'data-component-release',
+  await expect(page.locator('#further-reading')).toBeVisible();
+  await expect(page.locator('#challenge')).toHaveAttribute(
+    'data-runner-release',
     '2026.12.10.1',
   );
 });

@@ -9,6 +9,7 @@ import { toHex, fromHex, getRandomEntropy } from '../crypto/utils';
 export function buildExhibit4(announce: (msg: string) => void): HTMLElement {
   const section = document.createElement('section');
   section.className = 'exhibit';
+  section.id = 'exhibit-4';
   section.setAttribute('aria-labelledby', 'exhibit4-title');
 
   section.innerHTML = `

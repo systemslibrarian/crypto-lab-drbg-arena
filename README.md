@@ -64,13 +64,6 @@ npm run build
 npm run test:a11y
 ```
 
-## Related Demos
-
-- [crypto-lab-corrupted-oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — the backdoored counterpart, showing Dual_EC_DRBG's hidden trapdoor.
-- [crypto-lab-vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) — verifiable random functions and VDFs for public, provable randomness.
-- [crypto-lab-phantom-vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) — PBKDF2 and HMAC-DRBG with rejection sampling in a key-derivation context.
-- [crypto-lab-kdf-arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) — HKDF, PBKDF2, scrypt, and Argon2id key-derivation comparison.
-
 ## Correctness Is Verified, Not Asserted
 
 The test suite and the browser startup panel compare the complete second Generate result for one fixed, no-reseed NIST CAVP known-answer case per construction. These comparisons cover the listed cases. Formal validation has a separate process.
@@ -109,20 +102,6 @@ control also looks safe (an inconclusive run). The confirmation check is tested 
 
 The Challenge fixture independently pins Instantiate, two Generate calls, an additional-input Generate, and a fresh-entropy Reseed in both JavaScript and Python. Unit tests check each part of the win rule on its own (all 32 bytes, the additional-input Update, the reseed, bytes only, exactly 32 bytes), each limit of `view(None)`, what the view shows, fresh `crypto.getRandomValues` secrets in every game and every outcome text. The Python kit has 18 tests, including the page's answer conversions and a check that the game is not in the program's process; browser coverage includes the standard panel identity, lifecycle, repeated fresh runs, fail-closed runtime errors, timeout recovery, sharing, reading visibility, and the exact continuous/reseeded outcome separation.
 
-## Primary Sources
-
-- **Exhibit 6: state compromise, Challenge exercise 1: stolen state.** Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. [Official source (no DOI)](https://eprint.iacr.org/2018/349) — Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge exercise 1: stolen state: The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request. (Catalog CL957; Crossref checked 2026-12-13.)
-- **Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft.** Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015. [doi:10.6028/NIST.SP.800-90Ar1](https://doi.org/10.6028/NIST.SP.800-90Ar1) — Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge exercise 1: stolen state: Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V. Challenge exercise 2: reseed after the theft: Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails. (Catalog CL11482; Crossref checked 2026-12-13.)
-- **Exhibit 5: output diagnostics.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B) — Exhibit 5: output diagnostics: Sections three and four separate raw entropy-source assessment and health testing from diagnostics on generated output. (Catalog CL11467; Crossref checked 2026-12-13.)
-- **Exhibit 5: output diagnostics.** Carmina GEORGESCU, Alina PETRESCU-NITA, Emil SIMION and Antonela TOMA, “NIST RANDOMNESS TESTS (IN)DEPENDENCE,” IACR Cryptology ePrint Archive, Report 2017/336, 2017, 6 pp. [Official source (no DOI)](https://eprint.iacr.org/2017/336) — Exhibit 5: output diagnostics: The analysis measures dependence among NIST output tests and explains why multiple passes are not independent security evidence. (Catalog CL1003; Crossref checked 2026-12-13.)
-- **Exhibit 5: output diagnostics.** C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — Exhibit 5: output diagnostics: The communication model defines entropy for a distribution; a finite byte-frequency estimate is not a source certificate. (Catalog CL18624; Crossref checked 2026-12-13.)
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## System construction bridge
 
 The live demo now links the [SP 800-90C final](https://csrc.nist.gov/pubs/sp/800/90/c/final) construction classes to source health, conditioning and fresh-input dependencies. DRBG Arena’s class chooser is a source-request model, not a validated RBG or a replacement for the existing compromise experiments.
@@ -136,3 +115,41 @@ The live demo now links the [SP 800-90C final](https://csrc.nist.gov/pubs/sp/800
 ## Research review extension 31 October 2026
 
 R20261031-02: Exhibit 5 now compares signed and absolute monobit statistics, folded P and signed Q values. An exact finite binomial census supplies expected bin masses for either normal-approximation or inclusive exact tails. Block length and block count are independent controls; ties and sparse expected occupancies are explicit. This is a diagnostic experiment, without a randomness certificate or a simulated rejection-rate claim.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Exhibit 6: state compromise, Challenge exercise 1: stolen state.** Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. [Official source (no DOI)](https://eprint.iacr.org/2018/349). Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge exercise 1: stolen state: The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request.
+- **Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft.** Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015. [doi:10.6028/NIST.SP.800-90Ar1](https://doi.org/10.6028/NIST.SP.800-90Ar1). Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge exercise 1: stolen state: Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V. Challenge exercise 2: reseed after the theft: Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails.
+- **Exhibit 5: output diagnostics.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B). Exhibit 5: output diagnostics: Sections three and four separate raw entropy-source assessment and health testing from diagnostics on generated output.
+- **Exhibit 5: output diagnostics.** Carmina GEORGESCU, Alina PETRESCU-NITA, Emil SIMION and Antonela TOMA, “NIST RANDOMNESS TESTS (IN)DEPENDENCE,” IACR Cryptology ePrint Archive, Report 2017/336, 2017, 6 pp. [Official source (no DOI)](https://eprint.iacr.org/2017/336). Exhibit 5: output diagnostics: The analysis measures dependence among NIST output tests and explains why multiple passes are not independent security evidence.
+- **Exhibit 5: output diagnostics.** C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x). Exhibit 5: output diagnostics: The communication model defines entropy for a distribution; a finite byte-frequency estimate is not a source certificate.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
+- [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/)
+- [Phantom Vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/)
+- [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+How the related labs connect to this one:
+
+- [crypto-lab-corrupted-oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — the backdoored counterpart, showing Dual_EC_DRBG's hidden trapdoor.
+- [crypto-lab-vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) — verifiable random functions and VDFs for public, provable randomness.
+- [crypto-lab-phantom-vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) — PBKDF2 and HMAC-DRBG with rejection sampling in a key-derivation context.
+- [crypto-lab-kdf-arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) — HKDF, PBKDF2, scrypt, and Argon2id key-derivation comparison.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

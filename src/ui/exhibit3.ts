@@ -11,6 +11,7 @@ import { glossary } from './glossary';
 export function buildExhibit3(announce: (msg: string) => void): HTMLElement {
   const section = document.createElement('section');
   section.className = 'exhibit';
+  section.id = 'exhibit-3';
   section.setAttribute('aria-labelledby', 'exhibit3-title');
 
   section.innerHTML = `

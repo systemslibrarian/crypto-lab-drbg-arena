@@ -9,6 +9,7 @@ const ADDITIONAL_INPUT = 'DRBG Arena Exhibit 6';
 export function buildExhibit6(announce: (msg: string) => void): HTMLElement {
   const section = document.createElement('section');
   section.className = 'exhibit';
+  section.id = 'exhibit-6';
   section.setAttribute('aria-labelledby', 'exhibit6-title');
 
   section.innerHTML = `

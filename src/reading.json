@@ -1,0 +1,48 @@
+[
+  {
+    "label": "Exhibit 6: state compromise, Challenge exercise 1: stolen state",
+    "citation": "Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2018/349",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "An IACR Cryptology ePrint Archive report, cited by its official archive page; the report itself has no DOI.",
+    "catalogId": "CL957",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge exercise 1: stolen state: The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request."
+  },
+  {
+    "label": "Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft",
+    "citation": "Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015.",
+    "doi": "10.6028/NIST.SP.800-90Ar1",
+    "catalogId": "CL11482",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge exercise 1: stolen state: Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V. Challenge exercise 2: reseed after the theft: Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails."
+  },
+  {
+    "label": "Exhibit 5: output diagnostics",
+    "citation": "Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018.",
+    "doi": "10.6028/NIST.SP.800-90B",
+    "catalogId": "CL11467",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 5: output diagnostics: Sections three and four separate raw entropy-source assessment and health testing from diagnostics on generated output."
+  },
+  {
+    "label": "Exhibit 5: output diagnostics",
+    "citation": "Carmina GEORGESCU, Alina PETRESCU-NITA, Emil SIMION and Antonela TOMA, “NIST RANDOMNESS TESTS (IN)DEPENDENCE,” IACR Cryptology ePrint Archive, Report 2017/336, 2017, 6 pp.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2017/336",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "An IACR Cryptology ePrint Archive report, cited by its official archive page; the report itself has no DOI.",
+    "catalogId": "CL1003",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 5: output diagnostics: The analysis measures dependence among NIST output tests and explains why multiple passes are not independent security evidence."
+  },
+  {
+    "label": "Exhibit 5: output diagnostics",
+    "citation": "C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423.",
+    "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+    "catalogId": "CL18624",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 5: output diagnostics: The communication model defines entropy for a distribution; a finite byte-frequency estimate is not a source certificate."
+  }
+]

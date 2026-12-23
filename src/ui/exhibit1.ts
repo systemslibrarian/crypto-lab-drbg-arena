@@ -6,6 +6,7 @@
 export function buildExhibit1(): HTMLElement {
   const section = document.createElement('section');
   section.className = 'exhibit';
+  section.id = 'exhibit-1';
   section.setAttribute('aria-labelledby', 'exhibit1-title');
 
   section.innerHTML = `

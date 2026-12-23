@@ -78,6 +78,7 @@ function paintGrid(canvas: HTMLCanvasElement | null, bytes: Uint8Array): void {
 export function buildExhibit5(announce: (msg: string) => void): HTMLElement {
   const section = document.createElement('section');
   section.className = 'exhibit';
+  section.id = 'exhibit-5';
   section.setAttribute('aria-labelledby', 'exhibit5-title');
 
   section.innerHTML = `

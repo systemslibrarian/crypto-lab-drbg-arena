@@ -4,7 +4,6 @@
  */
 
 import './style.css';
-import { readingSectionMarkup } from './reading';
 import { buildConstructionContext } from './ui/construction-context';
 import { buildEntropyRouting } from './ui/entropy-routing';
 import { buildExhibit1 } from './ui/exhibit1';
@@ -14,6 +13,7 @@ import { buildExhibit3 } from './ui/exhibit3';
 import { buildExhibit4 } from './ui/exhibit4';
 import { buildExhibit5 } from './ui/exhibit5';
 import { buildExhibit6 } from './ui/exhibit6';
+import { buildExhibitStrip, landOnLinkedSection, trackExhibitStrip } from './ui/strip';
 
 function announce(message: string): void {
   const el = document.getElementById('sr-announcer');
@@ -37,7 +37,6 @@ function initUI(): void {
   const main = document.createElement('main');
   main.id = 'main-content';
   main.setAttribute('tabindex', '-1');
-  main.style.cssText = 'padding:1rem 1.5rem;max-width:960px;margin:0 auto';
 
   // ─── Hero (fleet standard) ──────────────────────────────────
   // Rendered as a <div class="cl-hero"> (not <header>) so it never becomes a
@@ -63,6 +62,7 @@ function initUI(): void {
   challengeCallout.className = 'challenge-callout';
   challengeCallout.innerHTML = '<a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>';
   main.appendChild(challengeCallout);
+  main.appendChild(buildExhibitStrip());
 
   // Intro
   const intro = document.createElement('div');
@@ -101,13 +101,6 @@ function initUI(): void {
 
   app.appendChild(main);
 
-  const reading = document.createElement('section');
-  reading.id = 'lecture-reading';
-  reading.className = 'reading-section';
-  reading.setAttribute('aria-labelledby', 'lecture-reading-title');
-  reading.innerHTML = readingSectionMarkup();
-  app.appendChild(reading);
-
   let challengeMount: Promise<void> | undefined;
   const mountChallenge = (): Promise<void> => {
     if (challengeMount) return challengeMount;
@@ -136,6 +129,10 @@ function initUI(): void {
   challengeCallout.querySelector('a')!.addEventListener('click', () => void mountChallenge());
   window.addEventListener('hashchange', routeChallenge);
   routeChallenge();
+  landOnLinkedSection();
+  // The Challenge above Further reading grows when it loads, so land again once it has its full height.
+  if (location.hash === '#further-reading') void mountChallenge().then(landOnLinkedSection);
+  trackExhibitStrip();
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
