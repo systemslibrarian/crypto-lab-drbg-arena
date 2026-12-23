@@ -108,7 +108,9 @@
 .challenge-callout a:hover { color: var(--accent); }
 .challenge-callout a:focus-visible { outline: 3px solid var(--warning); outline-offset: 3px; }
 #challenge { padding: 1rem; border: 1px solid var(--border-color); border-radius: 6px; }
-#challenge.student-workspace { --student-text-muted: #9696b0; }
+#challenge.student-workspace { --student-text-muted: #9696b0; --student-display: var(--font-sans); }
+/* Code fonts draw ->, <= and == as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 .challenge-loading { color: var(--text-secondary); }
 .reading-section {
   max-width: 960px;

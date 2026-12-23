@@ -1,10 +1,19 @@
-"""Native, dependency-free mirror of the DRBG Arena prediction contract."""
+"""The DRBG Arena Challenge game in plain Python (standard library only).
+
+The same rules, limits and messages as the page. run_game.py keeps this game in
+its own process; your program gets only scenario.view(None).
+"""
 
 import hashlib
 import hmac
 import secrets
 
 OUTPUT_BYTES = 32
+EXERCISES = ("continuous", "reseeded")
+
+# The texts a student sees. The page (src/challenge/state-prediction.ts) uses the same words.
+VIEW_ARGUMENT = "Call view(None)."
+VIEW_ONCE = "view(None) may be called only once in each game."
 
 
 class GameError(Exception):
@@ -51,11 +60,44 @@ def reseed(state, entropy):
     return key, value, 1
 
 
+def describe_answer(answer):
+    """The Python type of a returned value, in the page's words."""
+    if isinstance(answer, str):
+        return "text (str)"
+    if isinstance(answer, bool):
+        return "True or False (bool)"
+    if isinstance(answer, (int, float)):
+        return "a number"
+    if isinstance(answer, (list, tuple)):
+        return "a list"
+    if isinstance(answer, dict):
+        return "a dict"
+    return type(answer).__name__
+
+
+def explain(mode, won):
+    """The outcome title and detail, as on the page."""
+    title = "Predicted the next 32 bytes" if won else "Prediction did not match"
+    if mode == "continuous":
+        detail = (
+            "The stolen K and V were still the generator state, so running Generate on them gave the same 32 bytes."
+            if won
+            else "Your 32 bytes are not the next output. Check the Update step with additional_input before the output block."
+        )
+    else:
+        detail = (
+            "Your bytes matched the output after the secret reseed. By chance this happens only with probability about 2^-256."
+            if won
+            else "The secret reseed changed K and V before Generate, so a prediction from the stolen state does not match."
+        )
+    return title, detail
+
+
 class PredictionGame:
     def __init__(self, mode="continuous", fixture=None):
-        if mode not in ("continuous", "reseeded"):
+        if mode not in EXERCISES:
             raise GameError("mode must be continuous or reseeded")
-        self.mode = mode
+        self._mode = mode
         if fixture is None:
             entropy = secrets.token_bytes(48)
             nonce = secrets.token_bytes(16)
@@ -70,10 +112,10 @@ class PredictionGame:
         state = instantiate(entropy, nonce)
         _, state = generate(state, OUTPUT_BYTES)
         _, state = generate(state, OUTPUT_BYTES)
-        self.stolen = (bytes(state[0]), bytes(state[1]), state[2])
-        target_state = reseed(self.stolen, reseed_entropy) if mode == "reseeded" else self.stolen
-        self.target, _ = generate(target_state, OUTPUT_BYTES, additional_input)
-        self.additional_input = additional_input
+        self._stolen = (bytes(state[0]), bytes(state[1]), state[2])
+        target_state = reseed(self._stolen, reseed_entropy) if mode == "reseeded" else self._stolen
+        self._target, _ = generate(target_state, OUTPUT_BYTES, additional_input)
+        self._additional_input = additional_input
         self._view_calls = 0
         self._closed = False
         self._failure = None
@@ -82,7 +124,7 @@ class PredictionGame:
         if self._failure is not None:
             raise self._failure
         if self._closed:
-            raise GameError("this game has ended")
+            raise GameError("This game has ended. Start a fresh game.")
 
     def _fail(self, message):
         self._failure = GameError(message)
@@ -91,27 +133,31 @@ class PredictionGame:
     def view(self, argument):
         self._check()
         if argument is not None:
-            self._fail("call view(None)")
+            self._fail(VIEW_ARGUMENT)
         self._view_calls += 1
         if self._view_calls > 1:
-            self._fail("view may be called once")
+            self._fail(VIEW_ONCE)
         return {
-            "condition": self.mode,
-            "k": bytes(self.stolen[0]),
-            "v": bytes(self.stolen[1]),
-            "reseed_counter": self.stolen[2],
-            "additional_input": bytes(self.additional_input),
+            "condition": self._mode,
+            "k": bytes(self._stolen[0]),
+            "v": bytes(self._stolen[1]),
+            "reseed_counter": self._stolen[2],
+            "additional_input": bytes(self._additional_input),
             "requested_bytes": OUTPUT_BYTES,
         }
 
     def finish(self, answer):
+        """Judge the answer; True for a win. run_game.py turns bytearray into bytes first, as the page does."""
         self._check()
         if type(answer) is not bytes:
-            self._fail("predict(scenario) must return bytes")
+            self._fail(
+                f"predict(scenario) must return bytes (a byte array of exactly {OUTPUT_BYTES} bytes), "
+                f"but it returned {describe_answer(answer)}."
+            )
         if len(answer) != OUTPUT_BYTES:
-            self._fail(f"predict(scenario) must return exactly {OUTPUT_BYTES} bytes")
+            self._fail(f"Wrong length: predict(scenario) must return exactly {OUTPUT_BYTES} bytes, but it returned {len(answer)}.")
         self._closed = True
-        return hmac.compare_digest(answer, self.target)
+        return hmac.compare_digest(answer, self._target)
 
 
 def create_game(mode="continuous", fixture=None):

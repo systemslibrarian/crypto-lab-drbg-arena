@@ -111,10 +111,18 @@ function initUI(): void {
   let challengeMount: Promise<void> | undefined;
   const mountChallenge = (): Promise<void> => {
     if (challengeMount) return challengeMount;
-    challengeMount = import('./student-challenge').then(({ mountDrbgArenaChallenge }) => {
-      challenge.replaceChildren();
-      mountDrbgArenaChallenge(challenge);
-    });
+    challengeMount = import('./student-challenge').then(
+      ({ mountDrbgArenaChallenge }) => {
+        challenge.replaceChildren();
+        mountDrbgArenaChallenge(challenge);
+      },
+      () => {
+        // Let the next visit try again, and say what happened instead of waiting silently.
+        challengeMount = undefined;
+        challenge.innerHTML =
+          '<p class="challenge-loading" role="alert">The Python Challenge could not be loaded. Check your connection and reload the page.</p>';
+      },
+    );
     return challengeMount;
   };
   const routeChallenge = (): void => {

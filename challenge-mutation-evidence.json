@@ -1,15 +1,148 @@
 {
-  "name": "authoritative HMAC_DRBG prediction win check inverted",
   "sourceFile": "src/challenge/state-prediction.ts",
-  "owningTest": "requires exact bytes and judges only the authoritative target",
-  "baselineHash": "ebfd99edf567e0f589e3873603f0d1553bbf5be6470a943ca28dd78969f543af",
-  "mutantHash": "7a3304d670294eaa2d2d3db738217ad972e69a4a0a0dfb23beb631eb81401971",
-  "sourceDiffNonEmpty": true,
-  "artifactHashMoved": true,
-  "owningTestFailed": true,
-  "failureExcerpt": [
-    " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > requires exact bytes and judges only the authoritative target",
-    "AssertionError: expected false to be true // Object.is equality"
-  ],
-  "restoredGreen": true
+  "sourceSha256": "04f3bdc3ee0f8f61c967b73341646758950936929ca84922cd0cf933cca96713",
+  "baselineHash": "27b4c55f339e2c456cce2c422c2fc00bd5131c98bbb51e08e71a56183dfd2f51",
+  "caught": 11,
+  "total": 11,
+  "restoredGreen": true,
+  "mutations": [
+    {
+      "name": "authoritative HMAC_DRBG prediction win check inverted",
+      "owningTest": "requires exact bytes and judges only the authoritative target",
+      "mutantHash": "0b48d986cd9b6f27e33be5484eb9075040f11f9a575b9147f002ba5dc4d8e165",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > requires exact bytes and judges only the authoritative target",
+        "AssertionError: expected false to be true // Object.is equality"
+      ]
+    },
+    {
+      "name": "only the first 16 bytes are compared",
+      "owningTest": "compares all 32 bytes: a wrong last byte loses",
+      "mutantHash": "95b92ebd51efd9174cdbf092d6b7cef0874166e354962eb1a1abf600b308fc61",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > compares all 32 bytes: a wrong last byte loses",
+        "AssertionError: expected { won: true, …(4) } to match object { won: false }"
+      ]
+    },
+    {
+      "name": "the target ignores the additional input",
+      "owningTest": "control: the same program without the additional-input Update loses",
+      "mutantHash": "820768ce95b1a58ea3763cb2f7a53abcf84577c07195ca26ac1396d58455a7f8",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > control: the same program without the additional-input Update loses",
+        "AssertionError: expected { won: true, …(4) } to match object { won: false }",
+        "    166|       expect(toHex(control)).not.toBe(expected.nextOutput);"
+      ]
+    },
+    {
+      "name": "the reseeded exercise never reseeds",
+      "owningTest": "judges the reseeded exercise against the output after the reseed",
+      "mutantHash": "14c9dfde8b4f36c372289bc767f3aa01e224fdd0c030592750e74aaa24dadda0",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > judges the reseeded exercise against the output after the reseed",
+        "AssertionError: expected { won: false, …(4) } to match object { won: true }",
+        "    175|       await expect(game.finish(game.parseResult(fromHex(expected.resee…"
+      ]
+    },
+    {
+      "name": "a list of numbers is accepted as bytes",
+      "owningTest": "refuses a list of 32 numbers, as the Python kit does",
+      "mutantHash": "c3b8222dfac2066d683f187e30f66432ddd270ecb9dfce0c3a7e351c89897357",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > refuses a list of 32 numbers, as the Python kit does",
+        "AssertionError: expected [Function] to throw an error"
+      ]
+    },
+    {
+      "name": "answers longer than 32 bytes are accepted",
+      "owningTest": "refuses a list of 32 numbers, as the Python kit does",
+      "mutantHash": "c3a39af3a3f8c7d8b8e4231c1073a7037a5006baa6ecb3b7445de0b4bf1b5478",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > refuses a list of 32 numbers, as the Python kit does",
+        "AssertionError: expected [Function] to throw an error"
+      ]
+    },
+    {
+      "name": "view accepts any argument",
+      "owningTest": "view(None) is the only accepted argument, and a refusal ends the game",
+      "mutantHash": "fc369fe879430112480bba26f860090387abc235b54083d43e0d1d60f565350d",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > view(None) is the only accepted argument, and a refusal ends the game",
+        "AssertionError: promise resolved \"{ condition: 'continuous', …(5) }\" instead of rejecting"
+      ]
+    },
+    {
+      "name": "view may be called twice",
+      "owningTest": "a second view ends the game even when the program catches the error",
+      "mutantHash": "ab924ddc6d29d48795ffb654b8addf81d2a0de38103524e7fc21962984825f9b",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > a second view ends the game even when the program catches the error",
+        "AssertionError: promise resolved \"{ condition: 'continuous', …(5) }\" instead of rejecting",
+        "    212|     await expect(game.finish(game.parseResult(fromHex(expected.nextOut…"
+      ]
+    },
+    {
+      "name": "view shows the key after the reseed",
+      "owningTest": "view shows exactly the stolen state before the reseed and nothing secret",
+      "mutantHash": "97bec7f2c0fcd6eb052e7764ce939360833b19755e67706b7e92f741add67a08",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > view shows exactly the stolen state before the reseed and nothing secret",
+        "AssertionError: expected '264a10b532dcb5d350131260668b1cbc56f40…' to be '2d53c081882b827934c60065afe71416a4f1e…' // Object.is equality",
+        "    185|     expect(toHex(view.k)).toBe(expected.stolenK);",
+        "    186|     expect(toHex(view.v)).toBe(expected.stolenV);",
+        "    187|     expect(view.reseed_counter).toBe(expected.reseedCounter);"
+      ]
+    },
+    {
+      "name": "every game uses the same secrets",
+      "owningTest": "every game draws its four secrets from crypto.getRandomValues",
+      "mutantHash": "81ea7e144c4c088bf88707bd4c1dfc7a5c9b03452b10149bf521bcab8483b960",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > fresh randomness > every game draws its four secrets from crypto.getRandomValues",
+        "AssertionError: expected [] to deeply equal [ 48, 16, 17, 48, 48, 16, 17, 48 ]"
+      ]
+    },
+    {
+      "name": "the win and loss titles are swapped",
+      "owningTest": "explains each outcome in plain words, the same as the kit",
+      "mutantHash": "8fe2eb1676f51a36e2a8e326a4f0e2dab8576ef6f185ed0488da744c71acfc9d",
+      "sourceDiffNonEmpty": true,
+      "artifactHashMoved": true,
+      "owningTestFailed": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > explains each outcome in plain words, the same as the kit",
+        "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+      ]
+    }
+  ]
 }

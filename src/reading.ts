@@ -64,11 +64,11 @@ export const READING_DATA = {
       { paper: 'analysis', why: 'The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries.' },
     ],
     'challenge-continuous': [
-      { paper: 'standard', why: 'The HMAC_DRBG Generate pseudocode is the exact transition students reproduce from the stolen K and V.' },
-      { paper: 'analysis', why: 'The state-compromise analysis motivates measuring prediction from exposed state without generalizing beyond this request model.' },
+      { paper: 'standard', why: 'Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V.' },
+      { paper: 'analysis', why: 'The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request.' },
     ],
     'challenge-reseeded': [
-      { paper: 'standard', why: 'The Reseed and Generate algorithms explain why hidden fresh entropy invalidates a prediction made from the earlier state.' },
+      { paper: 'standard', why: 'Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails.' },
     ],
   },
   labels: {
@@ -77,8 +77,8 @@ export const READING_DATA = {
     'exhibit4-title': 'Exhibit 4: mechanism comparison',
     'exhibit5-title': 'Exhibit 5: output diagnostics',
     'exhibit6-title': 'Exhibit 6: state compromise',
-    'challenge-continuous': 'Challenge: continuous state',
-    'challenge-reseeded': 'Challenge: fresh-entropy reseed',
+    'challenge-continuous': 'Challenge exercise 1: stolen state',
+    'challenge-reseeded': 'Challenge exercise 2: reseed after the theft',
   },
 } as const satisfies ReadingData;
 

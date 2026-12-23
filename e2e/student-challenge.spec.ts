@@ -56,6 +56,24 @@ test.describe('Python Challenge', () => {
     expect(pythonRequests).toEqual([]);
   });
 
+  test('panel names the exercises, adds the scenario line to the quick reference, and draws code without ligatures', async ({ page }) => {
+    await enter(page);
+    await expect(page.locator('#student-exercise option')).toHaveText([
+      '1. Stolen state: predict the next output',
+      '2. Control: a reseed after the theft',
+    ]);
+    await expect(page.locator('#challenge li[data-drbg-note]')).toHaveText(
+      'In this Challenge the game object is called scenario. It has one method: view = scenario.view(None), once per game. predict returns exactly 32 bytes.',
+    );
+    await expect(page.locator('#challenge li[data-drbg-note]')).toHaveCount(1);
+    for (const selector of ['#student-code', '#student-code-help']) {
+      expect(await page.locator(selector).evaluate((node) => getComputedStyle(node).fontVariantLigatures)).toBe('none');
+    }
+    const heading = await page.locator('#challenge h2').first().evaluate((node) => getComputedStyle(node).fontFamily);
+    expect(heading).toContain('IBM Plex Sans');
+    expect(heading).not.toContain('Georgia');
+  });
+
   test('worked state advance is exact before reseed and loses after fresh entropy', async ({ page }) => {
     await enter(page);
     await loadWorked(page);
@@ -86,11 +104,33 @@ test.describe('Python Challenge', () => {
     await expect(page.locator('#student-state')).toContainText('Run again');
   });
 
+  test('a Challenge file that cannot be loaded is named in an alert, and a reload loads it', async ({ page }) => {
+    let refuse = true;
+    await page.route('**/assets/student-challenge-*.js', (route) =>
+      refuse ? route.fulfill({ status: 404, body: 'gone' }) : route.fallback(),
+    );
+    await page.goto('./#challenge');
+    await expect(page.locator('#challenge [role="alert"]')).toHaveText(
+      'The Python Challenge could not be loaded. Check your connection and reload the page.',
+    );
+    refuse = false;
+    await page.unroute('**/assets/student-challenge-*.js');
+    await page.reload();
+    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+  });
+
   test('fail-closed errors identify wrong types, exceptions, timeout and oversized sharing', async ({ page }) => {
     await enter(page);
     for (const [source, message] of [
       ['def predict(scenario) -> bytes:\n    return bytes(31)\n', 'exactly 32 bytes'],
       ["def predict(scenario) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
+      // The same refusals as the Python kit: a list is not bytes, view takes None, and only once.
+      ['def predict(scenario) -> bytes:\n    return list(bytes(32))\n', 'must return bytes (a byte array of exactly 32 bytes), but it returned a list.'],
+      ['def predict(scenario) -> bytes:\n    scenario.view()\n    return bytes(32)\n', 'Call view(None).'],
+      [
+        'def predict(scenario) -> bytes:\n    scenario.view(None)\n    try:\n        scenario.view(None)\n    except Exception:\n        pass\n    return bytes(32)\n',
+        'view(None) may be called only once in each game.',
+      ],
     ] as const) {
       await page.locator('#student-code').fill(source);
       await page.locator('#student-run').click();
