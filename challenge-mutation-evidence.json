@@ -1,7 +1,7 @@
 {
   "sourceFile": "src/challenge/state-prediction.ts",
   "sourceSha256": "04f3bdc3ee0f8f61c967b73341646758950936929ca84922cd0cf933cca96713",
-  "baselineHash": "27b4c55f339e2c456cce2c422c2fc00bd5131c98bbb51e08e71a56183dfd2f51",
+  "baselineHash": "bc4cf180deca6995244d74cfda9bd7b4b1157c6c3bfc61426191e96d6e6c7d6a",
   "caught": 11,
   "total": 11,
   "restoredGreen": true,
@@ -9,7 +9,7 @@
     {
       "name": "authoritative HMAC_DRBG prediction win check inverted",
       "owningTest": "requires exact bytes and judges only the authoritative target",
-      "mutantHash": "0b48d986cd9b6f27e33be5484eb9075040f11f9a575b9147f002ba5dc4d8e165",
+      "mutantHash": "86590fb8187030244828d5203969cecea03666697e86bd13a544b91f4e897e05",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -21,7 +21,7 @@
     {
       "name": "only the first 16 bytes are compared",
       "owningTest": "compares all 32 bytes: a wrong last byte loses",
-      "mutantHash": "95b92ebd51efd9174cdbf092d6b7cef0874166e354962eb1a1abf600b308fc61",
+      "mutantHash": "b21b9cd9cec2d3d138795849f3c96a6db696dfd16a05ce71eca083cae3573d9d",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -33,7 +33,7 @@
     {
       "name": "the target ignores the additional input",
       "owningTest": "control: the same program without the additional-input Update loses",
-      "mutantHash": "820768ce95b1a58ea3763cb2f7a53abcf84577c07195ca26ac1396d58455a7f8",
+      "mutantHash": "6ffc174460dfde977c54791f7e210e7e62402f365394386f81b816e7277d2560",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -46,7 +46,7 @@
     {
       "name": "the reseeded exercise never reseeds",
       "owningTest": "judges the reseeded exercise against the output after the reseed",
-      "mutantHash": "14c9dfde8b4f36c372289bc767f3aa01e224fdd0c030592750e74aaa24dadda0",
+      "mutantHash": "f30398daa39592df098cefc705d43f52a2263fecfe638d0ff90f6902c6585b1a",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -59,7 +59,7 @@
     {
       "name": "a list of numbers is accepted as bytes",
       "owningTest": "refuses a list of 32 numbers, as the Python kit does",
-      "mutantHash": "c3b8222dfac2066d683f187e30f66432ddd270ecb9dfce0c3a7e351c89897357",
+      "mutantHash": "c8893a43a1f4a99c85366f5541efc86145fc31970cdacab12fef098c05f9172a",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -71,7 +71,7 @@
     {
       "name": "answers longer than 32 bytes are accepted",
       "owningTest": "refuses a list of 32 numbers, as the Python kit does",
-      "mutantHash": "c3a39af3a3f8c7d8b8e4231c1073a7037a5006baa6ecb3b7445de0b4bf1b5478",
+      "mutantHash": "556a94ed8b26bbd91fa3202b338e31b6367f9ae027e39f3a6e8759ecc30e548e",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -83,7 +83,7 @@
     {
       "name": "view accepts any argument",
       "owningTest": "view(None) is the only accepted argument, and a refusal ends the game",
-      "mutantHash": "fc369fe879430112480bba26f860090387abc235b54083d43e0d1d60f565350d",
+      "mutantHash": "7152a8f99d7e3ea80e4c3e5c42550338ea66760bfca71f008fe4a3ad98e3337d",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -95,7 +95,7 @@
     {
       "name": "view may be called twice",
       "owningTest": "a second view ends the game even when the program catches the error",
-      "mutantHash": "ab924ddc6d29d48795ffb654b8addf81d2a0de38103524e7fc21962984825f9b",
+      "mutantHash": "055259ad82aa23cca151768bbc1eab182bf94312018fb98fe7d7af90a20ac78d",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -108,7 +108,7 @@
     {
       "name": "view shows the key after the reseed",
       "owningTest": "view shows exactly the stolen state before the reseed and nothing secret",
-      "mutantHash": "97bec7f2c0fcd6eb052e7764ce939360833b19755e67706b7e92f741add67a08",
+      "mutantHash": "d60e9784c98f776194ae464200070449697d1fc5d6c2d0bdf3a30d902e4d0e48",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -123,7 +123,7 @@
     {
       "name": "every game uses the same secrets",
       "owningTest": "every game draws its four secrets from crypto.getRandomValues",
-      "mutantHash": "81ea7e144c4c088bf88707bd4c1dfc7a5c9b03452b10149bf521bcab8483b960",
+      "mutantHash": "40a83cbb3298f260b66f2e7e4155ea34ca86420fd2c949a05cfbf3f3201ef075",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,
@@ -135,7 +135,7 @@
     {
       "name": "the win and loss titles are swapped",
       "owningTest": "explains each outcome in plain words, the same as the kit",
-      "mutantHash": "8fe2eb1676f51a36e2a8e326a4f0e2dab8576ef6f185ed0488da744c71acfc9d",
+      "mutantHash": "3cfad4abf38db172f3c7a42771bfa1b8a8b19a5ad5382ec3888fd14f7d091a82",
       "sourceDiffNonEmpty": true,
       "artifactHashMoved": true,
       "owningTestFailed": true,

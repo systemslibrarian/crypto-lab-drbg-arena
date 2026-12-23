@@ -243,11 +243,11 @@ class KitTests(unittest.TestCase):
         def run(*args):
             return subprocess.run([sys.executable, "run_game.py", *args], cwd=ROOT, capture_output=True, text=True, timeout=120)
 
-        won = run("solutions/predict_next.py", "--mode", "continuous", "--trials", "5")
+        won = run("solutions/predict_next.py", "--mode", "continuous", "--trials", "6")
         self.assertEqual(won.returncode, 0, won.stderr)
-        self.assertIn("continuous: 5/5 predictions matched", won.stdout)
-        lost = run("solutions/predict_next.py", "--mode", "reseeded", "--trials", "5")
-        self.assertIn("reseeded: 0/5 predictions matched", lost.stdout)
+        self.assertIn("continuous: 6/6 predictions matched", won.stdout)
+        lost = run("solutions/predict_next.py", "--mode", "reseeded", "--trials", "6")
+        self.assertIn("reseeded: 0/6 predictions matched", lost.stdout)
         self.assertNotEqual(run("starters/predict.py", "--trials", "101").returncode, 0)
 
 
