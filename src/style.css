@@ -99,21 +99,25 @@
    Further reading, Related demos and the verse share the exhibits' left and right edges. */
 .page-column { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem 0; }
 
+/* The shared Challenge stylesheet arrives with the Challenge and sets this box's margin, border, padding
+   and link colour. The same values stand here, so the box looks the same before and after it loads. */
 .challenge-callout {
-  margin: -0.35rem 0 1.25rem;
-  border-left: 3px solid var(--accent);
+  margin: .75rem 0 1rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: .4rem;
   background: var(--bg-panel);
 }
 .challenge-callout a {
   display: block;
   padding: .75rem 1rem;
-  color: var(--text-primary);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-weight: 700;
   line-height: 1.45;
   text-decoration: none;
 }
-.challenge-callout a:hover { color: var(--accent); }
+.challenge-callout a:hover { text-decoration: underline; }
 .challenge-callout a:focus-visible { outline: 3px solid var(--warning); outline-offset: 3px; }
 #challenge { padding: 1rem; border: 1px solid var(--border-color); border-radius: 6px; }
 #challenge.student-workspace { --student-text-muted: #9696b0; --student-display: var(--font-sans); }
