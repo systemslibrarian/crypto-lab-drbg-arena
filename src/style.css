@@ -128,8 +128,7 @@
 .exhibit-strip { margin: 1.25rem 0 2rem; }
 .exhibit-strip > ol {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   margin: 0;
   padding: 0;
@@ -169,12 +168,8 @@
 .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
 .exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent); }
-/* One row of nine leaves HMAC_DRBG 85px of its 101px cell, and the word takes 80 to 82px in the fonts
-   the page falls back to, so the row is kept for wide windows; at 1100px and below the cells stand
-   three by three. */
-@media (max-width: 1100px) {
-  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+/* Three by three: one row of nine would leave HMAC_DRBG 85px in the capped column, and the word takes 80 to
+   82px at the default font size, so a larger browser font would break it. */
 @media (max-width: 760px) {
   .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* An odd last cell takes the whole row. */
