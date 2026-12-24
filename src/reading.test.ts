@@ -8,13 +8,16 @@ const generated = (text: string): string =>
   text.slice(text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'), text.indexOf('<!-- END GENERATED FURTHER READING -->'));
 
 describe('Further reading data', () => {
-  it('pins three Crossref DOIs and two official ePrint records', () => {
-    expect(READING_LIST.map((record) => record.doi ?? record.officialSource)).toEqual([
-      'https://eprint.iacr.org/2018/349',
-      '10.6028/NIST.SP.800-90Ar1',
-      '10.6028/NIST.SP.800-90B',
-      'https://eprint.iacr.org/2017/336',
-      '10.1002/j.1538-7305.1948.tb01338.x',
+  it('pins three Crossref DOIs, three OpenAlex-checked DOIs and two official ePrint records in order', () => {
+    expect(READING_LIST.map((record) => [record.catalogId, record.doi ?? record.officialSource, record.checkedUtc])).toEqual([
+      ['CL13335', '10.1007/3-540-69710-1_12', '2026-12-24'],
+      ['CL1019', '10.1145/1609956.1609966', '2026-12-24'],
+      ['CL957', 'https://eprint.iacr.org/2018/349', '2026-12-13'],
+      ['EP2019-0996', '10.1109/sp40000.2020.00046', '2026-12-24'],
+      ['CL11482', '10.6028/NIST.SP.800-90Ar1', '2026-12-13'],
+      ['CL11467', '10.6028/NIST.SP.800-90B', '2026-12-13'],
+      ['CL1003', 'https://eprint.iacr.org/2017/336', '2026-12-13'],
+      ['CL18624', '10.1002/j.1538-7305.1948.tb01338.x', '2026-12-13'],
     ]);
   });
 
@@ -42,7 +45,7 @@ describe('Further reading data', () => {
         used.add(label);
       }
       expect(record.note).not.toMatch(/\b\d+\.\d+\b/);
-      expect(record.catalogId).toMatch(/^CL\d+$/);
+      expect(record.catalogId).toMatch(/^(?:CL\d+|EP\d{4}-\d{4})$/);
     }
     expect([...used].sort()).toEqual(Object.keys(ids).sort());
     // The Challenge card's sentences are the ones in the list.

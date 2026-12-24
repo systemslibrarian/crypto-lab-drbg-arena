@@ -1,5 +1,21 @@
 [
   {
+    "label": "Exhibit 6: state compromise",
+    "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE 1998), Lecture Notes in Computer Science, Springer, 1998, pp. 168–188.",
+    "doi": "10.1007/3-540-69710-1_12",
+    "catalogId": "CL13335",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 6: state compromise: A classic paper on cryptanalytic attacks against pseudorandom number generators, background for the attacks that Exhibit 6 and the Challenge run from a stolen state."
+  },
+  {
+    "label": "Exhibit 6: state compromise",
+    "citation": "Leo Dorrendorf, Zvi Gutterman and Benny Pinkas, “Cryptanalysis of the Random Number Generator of the Windows Operating System,” ACM Transactions on Information and System Security, 13(1), 2009, 32 pp.",
+    "doi": "10.1145/1609956.1609966",
+    "catalogId": "CL1019",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 6: state compromise: Reconstructs the Windows 2000 generator and shows that one stolen state lets an attacker compute the previous state and may reveal 128KB of past and future output before the next entropy refresh, a deployed case of the rewind in Exhibit 6 and the prediction in the Challenge."
+  },
+  {
     "label": "Exhibit 6: state compromise, Challenge exercise 1: stolen state",
     "citation": "Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp.",
     "doi": null,
@@ -9,6 +25,14 @@
     "catalogId": "CL957",
     "checkedUtc": "2026-12-13",
     "note": "Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge exercise 1: stolen state: The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request."
+  },
+  {
+    "label": "Exhibit 6: state compromise",
+    "citation": "Shaanan Cohney, Andrew Kwong, Shahar Paz, Daniel Genkin, Nadia Heninger, Eyal Ronen and Yuval Yarom, “Pseudorandom Black Swans: Cache Attacks on CTR_DRBG,” 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 1241–1258.",
+    "doi": "10.1109/sp40000.2020.00046",
+    "catalogId": "EP2019-0996",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 6: state compromise: Shows that CTR_DRBG lacks forward security once its state is compromised and recovers that state through cache side channels on T-table AES in real implementations, then uses it against TLS, the implementation leakage that Exhibit 6 and the Challenge leave out of scope."
   },
   {
     "label": "Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft",

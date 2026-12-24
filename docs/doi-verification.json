@@ -1,6 +1,6 @@
 {
-  "checkedUtc": "2026-12-13",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 13 December 2026 check already recorded in this repository. No new lookup was made when this file was written.",
+  "checkedUtc": "2026-12-24",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 13 December 2026 check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex address were added on 24 December 2026 from that OpenAlex lookup.",
   "records": [
     {
       "doi": "10.6028/NIST.SP.800-90Ar1",
@@ -47,6 +47,56 @@
       "citation": "C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423.",
       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/3-540-69710-1_12",
+      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
+      "authors": [
+        "John Kelsey",
+        "Bruce Schneier",
+        "David Wagner",
+        "Chris Hall"
+      ],
+      "year": 1998,
+      "venue": "Fast Software Encryption (FSE 1998), Lecture Notes in Computer Science (Springer Science+Business Media)",
+      "catalogId": "CL13335",
+      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE 1998), Lecture Notes in Computer Science, Springer, 1998, pp. 168–188.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69710-1_12"
+    },
+    {
+      "doi": "10.1145/1609956.1609966",
+      "title": "Cryptanalysis of the Random Number Generator of the Windows Operating System",
+      "authors": [
+        "Leo Dorrendorf",
+        "Zvi Gutterman",
+        "Benny Pinkas"
+      ],
+      "year": 2009,
+      "venue": "ACM Transactions on Information and System Security (Association for Computing Machinery)",
+      "catalogId": "CL1019",
+      "citation": "Leo Dorrendorf, Zvi Gutterman and Benny Pinkas, “Cryptanalysis of the Random Number Generator of the Windows Operating System,” ACM Transactions on Information and System Security, 13(1), 2009, 32 pp.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1609956.1609966"
+    },
+    {
+      "doi": "10.1109/sp40000.2020.00046",
+      "title": "Pseudorandom Black Swans: Cache Attacks on CTR_DRBG",
+      "authors": [
+        "Shaanan Cohney",
+        "Andrew Kwong",
+        "Shahar Paz",
+        "Daniel Genkin",
+        "Nadia Heninger",
+        "Eyal Ronen",
+        "Yuval Yarom"
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE Symposium on Security and Privacy (SP) (IEEE Computer Society)",
+      "catalogId": "EP2019-0996",
+      "citation": "Shaanan Cohney, Andrew Kwong, Shahar Paz, Daniel Genkin, Nadia Heninger, Eyal Ronen and Yuval Yarom, “Pseudorandom Black Swans: Cache Attacks on CTR_DRBG,” 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 1241–1258.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp40000.2020.00046"
     }
   ]
 }

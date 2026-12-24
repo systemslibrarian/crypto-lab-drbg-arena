@@ -20,8 +20,9 @@ export interface ReadingRecord {
   readonly note: string;
 }
 
-/** The five selected primary sources were read from the Master Catalog copies.
- * Registry and official-record metadata was checked on 13 December 2026. */
+/** Five of the eight sources were read from the Master Catalog copies, and their registry and
+ * official-record metadata was checked on 13 December 2026. The three papers dated 24 December 2026
+ * were checked against OpenAlex (docs/doi-verification.json). */
 export const READING_LIST: readonly ReadingRecord[] = readingList;
 
 const STANDARD = '10.6028/NIST.SP.800-90Ar1';
