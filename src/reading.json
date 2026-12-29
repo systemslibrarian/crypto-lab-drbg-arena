@@ -17,7 +17,7 @@
   },
   {
     "label": "Exhibit 6: state compromise, Challenge exercise 1: stolen state",
-    "citation": "Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp.",
+    "citation": "Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. Published as “An Analysis of NIST SP 800-90A,” Advances in Cryptology – EUROCRYPT 2019, Lecture Notes in Computer Science 11477, doi:10.1007/978-3-030-17656-3_6.",
     "doi": null,
     "officialSource": "https://eprint.iacr.org/2018/349",
     "linkLabel": "Official source (no DOI)",
